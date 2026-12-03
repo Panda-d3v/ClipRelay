@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+dist/
+build/
+.cliprelay-data/
+demo.mp4
+.DS_Store
