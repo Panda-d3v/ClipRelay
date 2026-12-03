@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipRelay</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>ClipRelay</h1>
+    <p class="intro">Upload an MP4, resume after a disconnect, and play the preview.</p>
+    <form>
+      <label for="clip">Video file</label>
+      <div class="controls">
+        <input id="clip" type="file" accept=".mp4,video/mp4" required>
+        <button id="start" type="submit" disabled>Start upload</button>
+      </div>
+    </form>
+    <section aria-label="Upload progress">
+      <progress id="progress" aria-label="Bytes saved" value="0" max="1"></progress>
+      <p id="bytes">0 bytes saved</p>
+      <p id="status" role="status">Choose a video to start.</p>
+    </section>
+    <video id="preview" controls playsinline preload="metadata" hidden></video>
+  </main>
+</body>
+</html>

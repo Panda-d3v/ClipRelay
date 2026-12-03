@@ -1,0 +1,37 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install locked Python dependencies
+        run: |
+          python -m pip install uv==0.13.12
+          uv sync --locked
+      - name: Run tests and lint
+        run: |
+          uv run --locked python -m pytest -q
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          node --check src/cliprelay/web/app.mjs
+          node --check src/cliprelay/web/upload.mjs
+          node --check scripts/browser_demo.mjs
