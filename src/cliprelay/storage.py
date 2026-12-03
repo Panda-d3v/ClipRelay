@@ -72,7 +72,8 @@ class Store:
         self._unusable = set()
 
     def initialize(self) -> None:
-        self.originals.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.originals.mkdir(exist_ok=True, mode=0o700)
         self.previews.mkdir(exist_ok=True, mode=0o700)
         with (
             process_lock(self.root / ".schema.lock", wait=True),

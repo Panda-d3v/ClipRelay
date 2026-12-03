@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Local resumable video uploads with background previews"
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "anyio==4.16.0",
     "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "starlette==1.10.0",
     "uvicorn==0.55.0",
 ]
 
@@ -26,6 +29,7 @@ packages = ["src/cliprelay"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+markers = ["loopback: starts a real HTTP server on a loopback socket"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP"]

@@ -133,3 +133,35 @@ async def test_failed_disk_append_rolls_back(client, tmp_path, monkeypatch):
     assert await offset(client, path) == 3
     assert (await patch(client, path, 3, b"def")).status_code == 204
     assert Store(tmp_path).original(path.split("/")[-1]).read_bytes() == b"abcdef"
+
+
+async def test_failed_rollback_does_not_report_a_partial_chunk(tmp_path, monkeypatch):
+    from cliprelay import storage
+
+    real_write = storage.os.write
+
+    def broken_write(fd, body):
+        if body == b"def":
+            return real_write(fd, body[:1])
+        if body == b"ef":
+            raise OSError("injected disk failure")
+        return real_write(fd, body)
+
+    def broken_truncate(_fd, _length):
+        raise OSError("injected rollback failure")
+
+    settings = Settings(tmp_path)
+    async with asgi_client(settings) as before:
+        path = await create_upload(before, 6)
+        assert (await patch(before, path, 0, b"abc")).status_code == 204
+        with monkeypatch.context() as context:
+            context.setattr(storage.os, "write", broken_write)
+            context.setattr(storage.os, "ftruncate", broken_truncate)
+            assert (await patch(before, path, 3, b"def")).status_code == 503
+        assert (await before.head(path)).status_code == 503
+
+    async with asgi_client(settings) as after:
+        response = await after.head(path)
+        assert response.status_code == 503
+        assert "Upload-Offset" not in response.headers
+        assert (await after.post(f"{path}/complete")).status_code == 503
