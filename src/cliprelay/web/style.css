@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  color: #192727;
+  background: #eef3f1;
+  --accent: #106455;
+  --failure: #a12d20;
+  --surface: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 2rem));
+  margin: clamp(1rem, 10vh, 7rem) auto;
+  padding: clamp(1rem, 5vw, 2.75rem);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+
+.intro {
+  margin: 0.5rem 0 2rem;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.45rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+input {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  font-weight: 650;
+  color: #fff;
+  background: #106455;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+section {
+  margin-top: 1.5rem;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 0.8rem;
+  accent-color: var(--accent);
+}
+
+#bytes {
+  margin: 0.55rem 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#status {
+  margin-bottom: 0;
+  min-height: 1.5em;
+}
+
+#status[data-state="failed"] {
+  color: var(--failure);
+}
+
+video {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-radius: 0.6rem;
+  background: #000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #e6f0ed;
+    background: #172422;
+    --accent: #69c9ad;
+    --failure: #ff9d91;
+    --surface: #21322e;
+  }
+}
